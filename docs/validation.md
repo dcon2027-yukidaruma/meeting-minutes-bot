@@ -12,13 +12,15 @@
 - 固定された本番コア依存関係をpip-auditで照合し、既知の脆弱性なし。
 - 提供されたさくらtokenで架空の会議データだけを使い実APIの疎通を確認。抽出→照合→統合の3リクエストが成功し、3項目の原文引用を検証。実会議やDriveの内容は送信していない。
 
-## CIで検証する項目
+## GitHub上のCIでも実施済み
 
 - Linuxで同じ自動テスト・依存監査。
 - Dockerコアイメージのビルドとimport、OAuth CLIのhelp。
 - Compose設定の解析。
 
-ローカルPCのDockerデーモンは利用できないため、コンテナビルドはGitHub上の実行結果で確認する。
+ローカルPCのDockerデーモンは利用できないため、コンテナビルドはGitHub上で確認。
+初回実装コミット `d940ef1a1ca6403fdbae8b630df20725aaf27073` の [CI実行](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39900510374) は全ステップ成功。
+リポジトリはprivate、mainを既定ブランチ、`DEPLOY_ENABLED=false` を確認済み。
 
 ## サーバーと認証情報の接続後に残る確認
 
