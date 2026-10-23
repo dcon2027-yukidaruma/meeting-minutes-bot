@@ -18,6 +18,8 @@
 - Dockerコアイメージのビルドとimport、OAuth CLIのhelp。
 - Compose設定の解析。
 
+Whisperを含む本番構成のDockerイメージもCIでビルド・importする。CPU用OpenMPライブラリを明示インストールし、Hugging Faceキャッシュを書き込み可能な/dataへ設定。実モデルでの音声認識は本番接続時に確認する。
+
 ローカルPCのDockerデーモンは利用できないため、コンテナビルドはGitHub上で確認。
 初回実装コミット `d940ef1a1ca6403fdbae8b630df20725aaf27073` の [CI実行](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39900510374) は全ステップ成功。
 リポジトリはprivate、mainを既定ブランチ、`DEPLOY_ENABLED=false` を確認済み。

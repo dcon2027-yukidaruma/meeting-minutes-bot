@@ -34,6 +34,6 @@ jobs:
           mkdir -p /tmp/minutes-ci/config
           cp .env.example /tmp/minutes-ci/config/runtime.env
           MINUTES_ROOT=/tmp/minutes-ci docker compose config --quiet
-          docker build --build-arg INSTALL_WHISPER=false -t minutes-ci .
-          docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth'
+          docker build --build-arg INSTALL_WHISPER=true -t minutes-ci .
+          docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth; import faster_whisper'
           docker run --rm minutes-ci minutes-oauth --help
