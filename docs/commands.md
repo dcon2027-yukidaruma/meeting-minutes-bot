@@ -4,7 +4,7 @@
 
 | コマンド | 引数 | 動作 |
 |---|---|---|
-| `/minutes next` | title, starts_at, agenda, mode?, meet_url?, agenda_url? | 次回会議を登録。modeの初期値meet |
+| `/minutes next` | title, starts_at, agenda, mode?, meet_url?, agenda_url? | 次回会議を登録。modeの初期値audio |
 | `/minutes list` | なし | 予約中・処理中・確認待ち会議のIDを最大25件表示（UTC表記） |
 | `/minutes status` | meeting_id | 状態・エラー・保存先 |
 | `/minutes ready` | meeting_id | 主催者が録音開始を確認した記録 |

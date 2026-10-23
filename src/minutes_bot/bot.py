@@ -162,7 +162,7 @@ class MinutesCommands(app_commands.Group):
         title: str,
         starts_at: str,
         agenda: str,
-        mode: Literal["meet", "audio", "text"] = "meet",
+        mode: Literal["meet", "audio", "text"] = "audio",
         meet_url: str = "",
         agenda_url: str = "",
     ):

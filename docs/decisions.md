@@ -16,6 +16,8 @@
 
 影響：録画も利用できなければ録音とDriveアップロードは人が行う。完全自動録音とは呼ばない。将来対応Workspaceへ変更しても同じパイプラインを使える。
 
+本番で専用Meetスペースの作成を試し、自動文字起こし・自動録画の設定がAPIから拒否されたため、`/minutes next` の初期modeを `audio` にする。Meetを利用できる契約では明示的に `mode:meet` を選ぶ。
+
 ## ADR-003：Gateway型Discord Bot、Slash command限定
 
 採用：外向きGateway接続。guild/channel/role allowlist、DM不可、Message Content Intent不要。
