@@ -71,3 +71,11 @@
 採用：botとportalは同じイメージとSQLite WALを使う別コンテナ。portalへDiscord token・Google token・Sakura tokenを渡さず、ジョブの予約と状態確認だけを行う。音声処理・LLM・通知は既存の単一Bot workerが担当する。
 
 影響：Webは任意のTaskly利用者向けではない。人による議事録承認・再実行・中止はDiscordコマンドで行う。元資料更新はDBの元の値を条件にした更新で、処理中へ移った会議を上書きしない。Botが未招待なら管理画面で登録しても準備・処理は始まらない。
+
+## ADR-010：Whisper用PyAVの互換性制限
+
+採用：リリース済みfaster-whisper 1.2.1には `av>=18,<19` を組み合わせる。Whisper構成のDocker CIで、実際のWAVデコードとリサンプリングを実行する。
+
+根拠：本番で合成した日本語音声を処理した際、PyAV 19.0.2が削除済みの `metadata_errors` 引数を拒否した。モデルのロードとimportだけでは検出できない。上流の[問題報告](https://github.com/SYSTRAN/faster-whisper/issues/1589)と[修正](https://github.com/SYSTRAN/faster-whisper/blob/master/faster_whisper/audio.py)を確認した。
+
+影響：上流の修正を含むパッケージがリリースされたら実音声検証後に制限を見直す。未リリースのGit HEADや実行時monkey patchは使わない。

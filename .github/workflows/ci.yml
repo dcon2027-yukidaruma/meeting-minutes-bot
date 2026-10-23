@@ -41,4 +41,5 @@ jobs:
           docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth; import minutes_bot.portal; import faster_whisper'
           docker run --rm minutes-ci minutes-oauth --help
           docker run --rm minutes-ci minutes-portal --help
+          docker run --rm -i minutes-ci python < scripts/smoke_audio_decode.py
           docker run --rm minutes-ci python -c 'from pathlib import Path; from importlib.resources import files; assert Path("/app/public/privacy.html").is_file(); assert files("minutes_bot").joinpath("web/dashboard.html").is_file()'

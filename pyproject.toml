@@ -17,7 +17,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-whisper = ["faster-whisper>=1.2,<2"]
+whisper = [
+    "av>=18,<19",
+    "faster-whisper>=1.2,<2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8.4,<10", "pytest-asyncio>=1.2,<2", "respx>=0.22,<0.23", "ruff>=0.13,<1", "pip-audit>=2.9,<3"]
