@@ -54,4 +54,7 @@ if ! docker compose --project-name dcon-minutes --file "$release/compose.yaml" \
   exit 1
 fi
 ln -sfn "$release" "$root/current"
+if [[ "${COMPOSE_PROFILES:-}" == portal ]]; then
+  ln -sfn "$release" "$root/portal-current"
+fi
 echo "Deployment healthy: $release_sha"

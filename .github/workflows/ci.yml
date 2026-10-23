@@ -31,6 +31,7 @@ jobs:
       - name: Validate deployment and image
         run: |
           bash -n scripts/deploy.sh
+          bash -n scripts/deploy-portal.sh
           bash -n scripts/bootstrap-server.sh
           mkdir -p /tmp/minutes-ci/config
           cp .env.example /tmp/minutes-ci/config/runtime.env

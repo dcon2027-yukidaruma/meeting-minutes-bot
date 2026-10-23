@@ -39,6 +39,8 @@ Tunnel tokenは `/opt/dcon-minutes/secrets/cloudflared-token`、UID/GID10001、m
 
 portal.envがあればdeploy.shがComposeのportal profileを有効にする。初回のBot招待待ちに管理画面だけを確認する場合は、同じビルド済みイメージで `docker compose --profile portal up -d portal tunnel` を実行する。通常CDはBot・portal・Tunnelのhealthを待つ。
 
+全体の `DEPLOY_ENABLED=false` でも `PORTAL_DEPLOY_ENABLED=true` なら、同じCI成功トリガーから `scripts/deploy-portal.sh` でportalとTunnelだけを更新する。Discord workerは起動しない。全体CDが有効な場合はportal専用ジョブをスキップし、二重デプロイしない。Compose project名は必ず `dcon-minutes` を指定する。最後に成功したWeb版は `/opt/dcon-minutes/portal-current` へ記録する。
+
 ## 保護と制限
 
 管理画面は会議内容の公開共有を行わない。Host照合、同一OriginとCSRF tokenの照合、HTML自動エスケープ、キャッシュ禁止、外部埋め込み禁止を設定する。Taskly tokenをブラウザーのlocalStorageへ保存しない。

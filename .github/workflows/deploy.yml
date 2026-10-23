@@ -10,6 +10,23 @@ concurrency:
   group: production
   cancel-in-progress: false
 jobs:
+  portal:
+    if: >-
+      vars.PORTAL_DEPLOY_ENABLED == 'true' && vars.DEPLOY_ENABLED != 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: [self-hosted, linux, minutes-bot]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Deploy tested portal without starting the Discord worker
+        env:
+          MINUTES_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: bash scripts/deploy-portal.sh
   deploy:
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
