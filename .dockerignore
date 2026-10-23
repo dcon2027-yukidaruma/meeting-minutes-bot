@@ -5,7 +5,9 @@
 secrets
 data
 tests
-docs
+docs/*
+!docs/oauth-site/
+!docs/oauth-site/**
 work
 __pycache__
 .pytest_cache
