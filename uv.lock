@@ -2106,6 +2106,8 @@ name = "yukidaruma-minutes"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "aiohttp" },
+    { name = "cryptography" },
     { name = "discord-py" },
     { name = "google-auth" },
     { name = "google-auth-oauthlib" },
@@ -2132,6 +2134,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aiohttp", specifier = ">=3.14,<4" },
+    { name = "cryptography", specifier = ">=50,<51" },
     { name = "discord-py", specifier = ">=2.6,<3" },
     { name = "faster-whisper", marker = "extra == 'whisper'", specifier = ">=1.2,<2" },
     { name = "google-auth", specifier = ">=2.40,<3" },

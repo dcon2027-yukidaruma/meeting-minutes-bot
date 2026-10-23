@@ -8,6 +8,10 @@ release_sha="${MINUTES_RELEASE_SHA:-$(git rev-parse HEAD)}"
   echo "Configure runtime.env and Google OAuth before enabling CD" >&2; exit 1;
 }
 export MINUTES_ROOT="$root" MINUTES_RELEASE_SHA="$release_sha"
+if [[ -f "$root/config/portal.env" ]]; then
+  [[ -f "$root/secrets/cloudflared-token" ]] || { echo "Tunnel token is missing" >&2; exit 1; }
+  export COMPOSE_PROFILES=portal
+fi
 release="$root/releases/$release_sha"
 mkdir -p "$release"
 git archive "$release_sha" | tar -x -C "$release"

@@ -55,3 +55,19 @@
 根拠：サーバー再起動や外部API障害時に最初から要約をやり直すと無料枠を消費し、Driveファイルも重複しやすい。
 
 影響：水平分散や高い同時処理量は対象外。通知とDriveコピーの厳密な一回実行保証はしない。
+
+## ADR-008：専用ドメインとTaskly認証付き管理画面
+
+採用：`dcon-manage.iy0306.com` をCloudflare Tunnelで自宅のaiohttp管理画面へ接続する。説明・プライバシー・利用条件は公開し、会議一覧・会議登録・元資料指定にはTaskly OAuth Authorization Code + PKCE S256とアカウントallowlistを要求する。
+
+根拠：利用者は既存Tasklyの認証基盤を使うことを希望した。Google OAuthの本番用公開URLも必要。既存サーバーで通常のWeb処理を動かし、外部受信ポート・追加SaaS・公開コードrepoを増やさずに構成する。
+
+影響：Tasklyに専用public client `dcon2027-minutes` とHTTPS callbackを登録する。既存Taskly clientの認証情報を流用しない。識別は変更可能なメールより不変の`sub`を優先し、両allowlistが空なら全員拒否する。TasklyログインとDrive/Meet操作用Google OAuthは別の認可である。
+
+セッション識別子はSecure/HttpOnly/SameSite=Lax Cookie、サーバーにはそのハッシュを保存する。Taskly tokenはFernetで暗号化し、秘密鍵はサーバーの専用portal.envだけに保存する。各保護リクエストでuserinfoとallowlistを再確認する。更新tokenのローテーションは単一portalプロセス内で直列化する。認証・callbackのURLやヘッダーをアクセスログへ出さない。
+
+## ADR-009：BotとWebの権限・実行を分離
+
+採用：botとportalは同じイメージとSQLite WALを使う別コンテナ。portalへDiscord token・Google token・Sakura tokenを渡さず、ジョブの予約と状態確認だけを行う。音声処理・LLM・通知は既存の単一Bot workerが担当する。
+
+影響：Webは任意のTaskly利用者向けではない。人による議事録承認・再実行・中止はDiscordコマンドで行う。元資料更新はDBの元の値を条件にした更新で、処理中へ移った会議を上書きしない。Botが未招待なら管理画面で登録しても準備・処理は始まらない。

@@ -28,7 +28,11 @@ SSH接続先 `nishikawa-sv-vm-dcon` に接続確認済み。Ubuntu 26.04.1 LTS�
 
 コマンドは指定guildに登録するので全体反映を待つ必要はない。コマンドの応答は本人だけに表示し、会議登録完了・録音確認・議事録完成は指定チャンネルに通知する。
 
+本番用アプリは `Yukidaruma Minutes`（ID `1563054026533240832`）。サーバー管理者は[招待リンク](https://discord.com/oauth2/authorize?client_id=1563054026533240832&integration_type=0&scope=bot%20applications.commands&permissions=19456&guild_id=1420574086349848578&disable_guild_select=true)から `☃(DCON2027)` へ追加する。権限整数19456はView Channels / Send Messages / Embed Linksのみ。一般メンバーにはBotを追加する権限がないため、アプリ所有者による作成とサーバー管理者による招待を分けて進める。
+
 ## 2. Google OAuth
+
+本番用の専用プロジェクトは `dcon2027-yukidaruma-minutes`。説明・プライバシー・利用条件のURLには `https://dcon-manage.iy0306.com` を使用する。[管理画面とTaskly認証の設定](portal.md)も参照。
 
 1. [Google Cloud Console](https://console.cloud.google.com/)でプロジェクトを作成し、Google Drive APIを有効にする。Meetモードを使う場合はGoogle Meet REST APIも有効化する。
 2. OAuth同意画面を設定し、Desktop app型のOAuthクライアントJSONを手元PCへ保存する。
@@ -43,6 +47,8 @@ uv run minutes-oauth --client /安全な場所/client-secret.json
 ```
 
 ブラウザーで会議の主催者のアカウントを選択する。このアカウントに既存 `01_議事録` と `録音` フォルダの編集権限が必要。認証結果 `secrets/google-token.json` はサーバーの同名パスへ安全に転送する。ファイルはGitで無視する。
+
+Chrome拡張機能など、操作するブラウザーを指定する場合は `--no-browser` を追加し、表示された認証URLをそのブラウザーで開く。OSの既定ブラウザーは起動しない。認証のコールバックは実行したPC上の一時的なlocalhostポートで受け取る。
 
 Meetの自動開始設定には `meetings.space.settings`、Meet作成に `meetings.space.created`、既存会議の取得に `meetings.space.readonly` を使う。設定スコープや機能がアカウントで利用できない場合は `--drive-only` で mode=audio/text を使う。追加スコープを使うときは再同意する。
 

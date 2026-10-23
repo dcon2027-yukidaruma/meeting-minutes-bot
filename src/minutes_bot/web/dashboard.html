@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会議管理 | Yukidaruma Minutes</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<p><a href="/">Yukidaruma Minutes</a> / Tasklyでログイン中：{{ user.name or user.email }}</p>
+<h1>会議と議事録</h1>
+<p>会議を登録するとBotがアジェンダを準備します。録音・文字起こしの開始は主催者が確認してください。議事録の承認・再実行・中止はDiscordの <code>/minutes</code> コマンドから行えます。</p>
+<h2>次回の会議を登録</h2>
+<form action="/meetings" method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<label>会議名 <input name="title" maxlength="150" required></label>
+<label>開始日時（日本時間） <input type="datetime-local" name="starts_at" required></label>
+<label>議題 <textarea name="agenda" rows="5" maxlength="6000" required></textarea></label>
+<label>入力方法 <select name="mode"><option value="audio">録音をDriveへ保存 → Whisper</option><option value="text">文字起こしをDriveから指定</option><option value="meet">Meetの録画・文字起こしを自動取得</option></select></label>
+<label>既存のMeet URL（任意） <input name="meet_url" type="url" placeholder="https://meet.google.com/xxx-xxxx-xxx"></label>
+<p>Meetモードは主催アカウントの利用機能に依存します。録音・文字起こしが使えない場合はDrive上の音声を指定してください。</p>
+<button type="submit">会議を登録する</button>
+</form>
+<h2>登録済みの会議</h2>
+{% for meeting in meetings %}
+<article>
+<h3>{{ meeting.title }}</h3>
+<p>{{ meeting.starts_at.astimezone(timezone).strftime('%Y/%m/%d %H:%M') }} · {{ meeting.status }} · ID: <code>{{ meeting.id }}</code></p>
+{% if meeting.warning %}<p>{{ meeting.warning }}</p>{% endif %}
+{% if meeting.error %}<p>{{ meeting.error }}</p>{% endif %}
+{% if meeting.folder_id %}<p><a href="https://drive.google.com/drive/folders/{{ meeting.folder_id }}" rel="noreferrer">Driveのアジェンダ・議事録を開く</a></p>{% endif %}
+{% if meeting.folder_id and meeting.agenda_file_id and meeting.status in ['scheduled','waiting','failed','queued'] %}
+<form action="/meetings/{{ meeting.id }}/source" method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>元の音声・文字起こしのDrive URL <input name="file_url" type="url" required></label>
+<button type="submit">この資料から議事録を作成する</button>
+</form>
+{% endif %}
+</article>
+{% else %}<p>登録済みの会議はありません。</p>{% endfor %}
+<form action="/auth/logout" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">この管理画面からログアウト</button></form>
+<nav><a href="/privacy.html">プライバシーポリシー</a> · <a href="/terms.html">利用条件</a></nav>
+</main>
+</html>

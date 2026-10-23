@@ -42,6 +42,7 @@ class Meeting(BaseModel):
     source_mode: Literal["meet", "audio", "text"]
     channel_id: int
     created_by: int
+    created_via: Literal["discord", "web"] = "discord"
     status: str = "preparing"
     folder_id: str = ""
     agenda_file_id: str = ""

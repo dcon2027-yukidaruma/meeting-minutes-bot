@@ -34,7 +34,9 @@ jobs:
           bash -n scripts/bootstrap-server.sh
           mkdir -p /tmp/minutes-ci/config
           cp .env.example /tmp/minutes-ci/config/runtime.env
-          MINUTES_ROOT=/tmp/minutes-ci docker compose config --quiet
+          cp .env.portal.example /tmp/minutes-ci/config/portal.env
+          MINUTES_ROOT=/tmp/minutes-ci docker compose --profile portal config --quiet
           docker build --build-arg INSTALL_WHISPER=true -t minutes-ci .
-          docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth; import faster_whisper'
+          docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth; import minutes_bot.portal; import faster_whisper'
           docker run --rm minutes-ci minutes-oauth --help
+          docker run --rm minutes-ci minutes-portal --help

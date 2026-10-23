@@ -12,6 +12,7 @@ RUN groupadd --gid 10001 minutes && useradd --uid 10001 --gid 10001 --create-hom
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY src ./src
+COPY docs/oauth-site ./public
 # uv.lock exports pinned production dependencies; optional Whisper is chosen at build time.
 RUN pip install --no-cache-dir uv==0.11.3 \
     && if [ "$INSTALL_WHISPER" = true ]; then \

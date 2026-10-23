@@ -35,7 +35,13 @@ SSHで本番サーバーへの接続を確認。Dockerが未導入のため、�
 - サーバー自身でWhisperを含むDockerイメージのビルドに成功。
 - large-v3-turboモデルをダウンロードし、CPU/int8での実ロードに成功。
 
-Discord Bot tokenとGoogle OAuthは未発行。Chrome拡張機能で設定フォームを準備したが、Google新規プロジェクト作成は明示承認待ち、Discordの規約同意・Bot認証情報作成も確認待ち。Bot本体の常時起動と本番CD有効化はまだ行っていない。
+Chrome拡張機能で専用Google Cloudプロジェクト `dcon2027-yukidaruma-minutes` とDiscordアプリ `Yukidaruma Minutes` を作成。利用者の明示承認後に規約同意とGoogleの4スコープ認可を実施した。課金アカウントは紐付けていない。
+
+Discord tokenとGoogle OAuth更新tokenを本番サーバーへ配置。実際のGoogle認証で議事録フォルダ、既存テンプレート、録音フォルダの参照に成功。Discord tokenはHTTP200で有効だが、対象guildは未招待で、管理者向け招待URLを利用者へ渡した。Bot本体の起動と本番CDは招待完了後に確認する。
+
+Taskly認証付き管理画面を追加し、ローカルでは計48件の自動テストが成功。追加の7件は未認証境界、state/issuer照合と再利用拒否、許可外アカウント拒否・token失効、CSRF/Origin、更新tokenの並列要求、XSS、処理中ジョブ上書き拒否を確認する。ライブのTaskly metadata・UI・healthを確認し、専用public clientを登録、同じ認証サービスイメージで再起動後healthyを確認した。本人の不変IDだけをallowlistへ設定した。
+
+専用Cloudflare Tunnelと本番接続tokenを準備。管理画面のCIビルド・本番HTTPS・実際のTasklyログイン確認はこの時点で未完了。
 
 ## サーバーと認証情報の接続後に残る確認
 

@@ -26,3 +26,58 @@ services:
         max-size: 10m
         max-file: "3"
     stop_grace_period: 60s
+  portal:
+    profiles: [portal]
+    image: dcon-minutes:${MINUTES_RELEASE_SHA:-local}
+    command: [minutes-portal]
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: ${MINUTES_ROOT:-/opt/dcon-minutes}/config/portal.env
+        required: false
+    environment:
+      DATA_DIR: /data
+      PORTAL_PUBLIC_DIR: /app/public
+    volumes:
+      - ${MINUTES_ROOT:-/opt/dcon-minutes}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -m, minutes_bot.portal, --health]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+  tunnel:
+    profiles: [portal]
+    image: cloudflare/cloudflared:2026.10.3@sha256:faa8e0a1475f137c910be6025f43c8e4092fdd35461b31e19fd1390657a1ff39
+    user: "10001:10001"
+    command: [tunnel, --no-autoupdate, --loglevel, warn, --metrics, "0.0.0.0:2000", run, --token-file, /run/secrets/cloudflared-token]
+    restart: unless-stopped
+    depends_on:
+      portal:
+        condition: service_healthy
+    volumes:
+      - ${MINUTES_ROOT:-/opt/dcon-minutes}/secrets/cloudflared-token:/run/secrets/cloudflared-token:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, cloudflared, tunnel, --metrics, "127.0.0.1:2000", ready]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
