@@ -27,6 +27,16 @@ Whisperを含む構成はコミット `61ddc3423060d38ec69e9bb11f635839a1b2a785`
 
 SSHで本番サーバーへの接続を確認。Dockerが未導入のため、管理者認証を要する初期設定スクリプトを用意。アプリコードと公式GitHub runnerパッケージ（SHA256照合済み）をユーザー専用のステージング領域へ転送した。
 
+その後、本番サーバー上で以下も確認済み。
+
+- Docker 29.1.3、Compose 2.40.3、ユーザーサービスのlinger設定。
+- GitHub runner 2.338.1をリポジトリへ登録し、専用ラベルminutes-botでonline。
+- deploy/dcon-minutes-runner.serviceに対応するユーザーサービスがactive。
+- サーバー自身でWhisperを含むDockerイメージのビルドに成功。
+- large-v3-turboモデルをダウンロードし、CPU/int8での実ロードに成功。
+
+Discord Bot tokenとGoogle OAuthは未発行。Chrome拡張機能で設定フォームを準備したが、Google新規プロジェクト作成は明示承認待ち、Discordの規約同意・Bot認証情報作成も確認待ち。Bot本体の常時起動と本番CD有効化はまだ行っていない。
+
 ## サーバーと認証情報の接続後に残る確認
 
 - Discordアプリ登録・招待・実際のSlash commandとロール制限。

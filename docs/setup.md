@@ -97,6 +97,8 @@ gh workflow run ci.yml --repo dcon2027-yukidaruma/meeting-minutes-bot --ref main
 
 外向きHTTPS／Discord Gateway接続だけを使用する。Bot用のポート開放は不要。
 
+現在のサーバーではrunnerをasari194617のsystemdユーザーサービスとして導入済み。定義は `deploy/dcon-minutes-runner.service`。`systemctl --user status dcon-minutes-runner.service` で確認できる。Dockerグループ権限を反映するためsg経由で実行し、lingerでSSH切断後も維持する。既存runnerを重複登録しないこと。
+
 ## 5. 接続後の受入確認
 
 - `docker compose ... ps` でhealthy。Discordに `/minutes` が出る。
