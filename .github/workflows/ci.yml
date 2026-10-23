@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.11.3"
+          enable-cache: true
+      - run: uv sync --frozen --python 3.12
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - run: uv export --frozen --no-dev --no-emit-project -o /tmp/minutes-requirements.txt > /dev/null
+      - run: uv run pip-audit -r /tmp/minutes-requirements.txt --disable-pip --no-deps
+      - name: Validate deployment and image
+        run: |
+          bash -n scripts/deploy.sh
+          mkdir -p /tmp/minutes-ci/config
+          cp .env.example /tmp/minutes-ci/config/runtime.env
+          MINUTES_ROOT=/tmp/minutes-ci docker compose config --quiet
+          docker build --build-arg INSTALL_WHISPER=false -t minutes-ci .
+          docker run --rm minutes-ci python -c 'import minutes_bot.bot; import minutes_bot.oauth'
+          docker run --rm minutes-ci minutes-oauth --help

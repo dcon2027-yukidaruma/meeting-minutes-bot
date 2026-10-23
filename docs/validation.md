@@ -1,0 +1,32 @@
+# 検証記録
+
+更新：2026-10-23
+
+## 実施済み
+
+- GitHub組織 `dcon2027-yukidaruma` の存在・GitHub Freeを確認し、非公開repoを作成。
+- Driveコネクタで対象フォルダ・録音フォルダ・既存テンプレートを実在確認。既存ファイルへの書き込みはしていない。
+- Sakura tokenをActions Secretへ登録。ソースコードやdocsへ記録していない。
+- Python 3.12で40件の自動テストに成功。外部APIは模擬。
+- Ruff lint / format、deploy.sh構文検証に成功。
+- 固定された本番コア依存関係をpip-auditで照合し、既知の脆弱性なし。
+- 提供されたさくらtokenで架空の会議データだけを使い実APIの疎通を確認。抽出→照合→統合の3リクエストが成功し、3項目の原文引用を検証。実会議やDriveの内容は送信していない。
+
+## CIで検証する項目
+
+- Linuxで同じ自動テスト・依存監査。
+- Dockerコアイメージのビルドとimport、OAuth CLIのhelp。
+- Compose設定の解析。
+
+ローカルPCのDockerデーモンは利用できないため、コンテナビルドはGitHub上の実行結果で確認する。
+
+## サーバーと認証情報の接続後に残る確認
+
+- Discordアプリ登録・招待・実際のSlash commandとロール制限。
+- 主催者Google OAuth同意と、対象Driveへの実際の書き込み権限。
+- 個人Google契約でのMeet録画機能、自動開始設定、成果物のAPI取得。
+- 自宅CPU/GPUでのWhisperモデルダウンロード・処理時間・音声品質。
+- 本番Docker Compose起動・health check・self-hosted runnerからのデプロイと巻き戻し。
+- 実会議での決定事項・担当・期限の正確性と、人による承認運用。
+
+API模擬テストの成功をもって本番接続済みや議事録精度を保証するものではない。

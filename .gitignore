@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+data/
+secrets/
+*.sqlite*
+client_secret*.json
+*token*.json
+dist/
+*.egg-info/

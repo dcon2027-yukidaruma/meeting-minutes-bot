@@ -1,0 +1,28 @@
+services:
+  bot:
+    image: dcon-minutes:${MINUTES_RELEASE_SHA:-local}
+    build:
+      context: .
+      args:
+        INSTALL_WHISPER: ${INSTALL_WHISPER:-true}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ${MINUTES_ROOT:-/opt/dcon-minutes}/config/runtime.env
+    environment:
+      DATA_DIR: /data
+      GOOGLE_TOKEN_FILE: /run/secrets/google-token.json
+    volumes:
+      - ${MINUTES_ROOT:-/opt/dcon-minutes}/data:/data
+      - ${MINUTES_ROOT:-/opt/dcon-minutes}/secrets/google-token.json:/run/secrets/google-token.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    stop_grace_period: 60s
