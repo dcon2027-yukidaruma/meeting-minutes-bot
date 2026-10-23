@@ -57,11 +57,15 @@ Bot招待後、上記のCI成功済みSHAをdeploy.shで起動し、Bot・portal
 
 指定チャンネルへの下書き完了通知をDB記録とChromeのDiscord画面の両方で確認した。実際のSlash commandではGuilds Intent不足による一般メンバーの拒否を検出し、ロールキャッシュを受信するよう修正した（ADR-011）。
 
+修正後は本人のDiscordアカウントから `/minutes list` が正常に応答した。最終コード `846eec3d76d820d654c7826c79efce74fa8cc53d` の [CI](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39912950109) と [全体CD](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39913045746) が成功し、Bot・portal・Tunnelがhealthy。実際の `/minutes next` でテスト予約 `466c19cf4977` を作成し、mode省略時にaudioとして登録・アジェンダ準備できたことも確認した。
+
+この予約は同じDiscord画面で `/minutes cancel` を実行し、Botの応答・DB・管理画面でcancelledを確認した。テスト予定は残っていない。合成音声の議事録は確認用のdraftとして保持する。認証情報は本番へ安全に配置した後、一時的なローカルコピーを削除した。
+
 同じGoogle認証で動作確認用Meetスペースの作成に成功したが、そのスペースへの自動文字起こし・自動録画設定はAPIが拒否した。通常運用の初期modeをaudioへ変更した。会議への参加、手動録画の契約権、成果物生成はこのテストに含まない。
 
 ## サーバーと認証情報の接続後に残る確認
 
-- Discord上での各Slash command操作と、実際の利用ロールによる制限。
+- 実会議でのsource・ready・approve等の操作。許可外のguild/channel/role拒否は模擬テストで確認済みで、実際の別メンバーによる確認は未実施。
 - 個人Google契約でのMeet録画機能、自動開始設定、成果物のAPI取得。
 - 雑音・複数話者・長時間の実会議音声での処理時間・品質。
 - 障害時の実際の巻き戻し。
