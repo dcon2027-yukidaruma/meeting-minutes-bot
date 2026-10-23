@@ -1,6 +1,6 @@
 # Discordコマンド
 
-許可したサーバー、チャンネル、ロールに限定。管理者も許可サーバー・チャンネルの制約を受ける。DMと他サーバーでは実行できない。Message Content Intentは不要。
+許可したサーバー、チャンネル、ロールに限定。管理者も許可サーバー・チャンネルの制約を受ける。DMと他サーバーでは実行できない。一般のGuilds Intentだけを有効にしてロールを解決する。Message Content / Server MembersなどのPrivileged Intentは不要。
 
 | コマンド | 引数 | 動作 |
 |---|---|---|

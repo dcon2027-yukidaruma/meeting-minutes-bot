@@ -46,9 +46,10 @@ def authorized(
 
 class MinutesClient(discord.Client):
     def __init__(self, settings: Settings):
-        super().__init__(
-            intents=discord.Intents.none(), allowed_mentions=discord.AllowedMentions.none()
-        )
+        intents = discord.Intents.none()
+        # Member.roles resolves IDs through the guild role cache, including @everyone.
+        intents.guilds = True
+        super().__init__(intents=intents, allowed_mentions=discord.AllowedMentions.none())
         self.settings = settings
         self.store = Store(settings.data_dir)
         self.google = Google(settings, self.store)

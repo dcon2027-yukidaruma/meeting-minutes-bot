@@ -6,7 +6,7 @@
 
 根拠：既存サーバーはWeb処理・Whisperを動かせるがLLMは動かせない。GPUクラウド・ワークフローSaaSを追加せず、必要なLLM呼び出しだけ無料枠へ出す。
 
-影響：実機のASR速度・日本語認識精度は未測定。CPU版で開始し、GPU対応はサーバー構成が分かってから判断する。
+影響：CPU版で開始する。本番の短い日本語合成音声での測定は検証記録を参照。実会議の雑音・話者分離を含む品質は別途確認する。
 
 ## ADR-002：個人Google One契約ではMeet文字起こしを必須にしない
 
@@ -79,3 +79,11 @@
 根拠：本番で合成した日本語音声を処理した際、PyAV 19.0.2が削除済みの `metadata_errors` 引数を拒否した。モデルのロードとimportだけでは検出できない。上流の[問題報告](https://github.com/SYSTRAN/faster-whisper/issues/1589)と[修正](https://github.com/SYSTRAN/faster-whisper/blob/master/faster_whisper/audio.py)を確認した。
 
 影響：上流の修正を含むパッケージがリリースされたら実音声検証後に制限を見直す。未リリースのGit HEADや実行時monkey patchは使わない。
+
+## ADR-011：Guilds IntentでDiscordロールを解決
+
+採用：Guilds Intentだけを有効にし、guildのロール定義を受信する。Message ContentやServer Members等のPrivileged Intentは使わない。
+
+根拠：実際のSlash command受入確認で、Intents.none()ではdiscord.pyのguildロールキャッシュが空のため、interactionのMember.rolesに@everyoneも現れず、許可メンバーを拒否した。guild・channel・roleの制限は維持したまま、SDKがロールIDを解決できるようにする。
+
+影響：Bot参加guildのメタデータ・ロール変更を受信する。メッセージ本文の監視やメンバー一覧の取得は行わない。

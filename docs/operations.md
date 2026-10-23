@@ -8,9 +8,9 @@ mainへのpush、main向けPR、手動実行で以下を実施する。
 - Ruff lint / format
 - pytest：API模擬、再開、無料枠上限、権限制限、根拠検証、Meetページング、録画フォールバック
 - 本番のコア依存関係をpip-auditで照合
-- deploy.shの構文、Compose設定、Whisperを含むDockerイメージのビルドとimport smoke test
+- デプロイスクリプトの構文、Compose設定、Whisperを含むDockerイメージのビルド・import・実音声デコーダー検証
 
-CIへDiscord／Google／さくらの秘密情報は渡さない。CIのDockerでfaster-whisperのimportまで確認する。大きいモデルのダウンロードや実音声認識は本番接続時に別途確認する。
+CIへDiscord／Google／さくらの秘密情報は渡さない。CIのDockerでfaster-whisperによるWAVデコードとリサンプリングも確認する。モデルを使った日本語音声認識は本番サーバーで別途確認する。
 
 GitHubホスト型runnerは組織の無料分数内で使う。新規pushで古いCIをキャンセルし、15分で打ち切る。無料分数を共有する他repoもあるため、組織のActions予算で有料利用を許可しない設定を確認する。自己所有runnerへCIまで移す場合は、未レビューのPRを自宅サーバー上で実行しないよう別設計が必要。
 

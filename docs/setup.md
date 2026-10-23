@@ -1,6 +1,6 @@
 # セットアップ
 
-SSH接続先 `nishikawa-sv-vm-dcon` に接続確認済み。Ubuntu 26.04.1 LTS、4コア、メモリ16GB、ルートディスク空き約50GB。初回確認時はDocker未導入で、sudoに対話認証が必要。GPUは必須ではない。CPU Whisperの実際の速度はモデル接続後に計測する。
+SSH接続先 `nishikawa-sv-vm-dcon` に接続済み。Ubuntu 26.04.1 LTS、4コア、メモリ16GB、導入時のルートディスク空き約50GB。Docker 29.1.3とCompose 2.40.3を導入済み。WhisperはCPU/int8で動かす。
 
 初期管理者設定は `scripts/bootstrap-server.sh` にまとめた。Ubuntu公式パッケージからDocker/Composeを導入し、runnerユーザーのDocker操作権限、ログアウト後のユーザーサービス継続、Bot専用ディレクトリを設定する。実行には管理者のsudo認証が必要。
 
@@ -114,4 +114,4 @@ gh workflow run ci.yml --repo dcon2027-yukidaruma/meeting-minutes-bot --ref main
 - Meet利用時は録画機能と自動設定を主催者で確認し、終了後に正しい会議だけ取得されることを確認。
 - Bot再起動後、完了済みLLMを再実行せず再開できることを確認。
 
-外部サービスへの実接続・音声精度・本番デプロイは、認証情報とサーバーを接続してから検証する。
+接続・デプロイ済みの範囲と残る受入確認は [検証記録](validation.md) を参照する。

@@ -2,7 +2,7 @@
 
 Discordで次回会議を登録し、Google Meetの文字起こし／録画、またはDriveの音声から、日本語議事録の下書きを作成します。Whisperは自宅サーバー、要約はさくらのAI Engine、保存先は既存の `DCON2027_☃️ / 01_議事録` です。
 
-**現状：実装・CIを用意。サーバー／Discord Bot／Google OAuthの接続は未実施。** 本番への自動デプロイは `DEPLOY_ENABLED=false` の間は実行しません。
+**現状：Discord Botと[管理画面](https://dcon-manage.iy0306.com)は本番稼働中。Google Driveへ接続し、Tasklyの固定ユーザーIDで管理画面の利用を制限しています。** 全体のCI/CDは `DEPLOY_ENABLED=true` で有効です。実施済みの検証とMeetの制限は [検証記録](docs/validation.md) を参照してください。
 
 ## 使い方
 
