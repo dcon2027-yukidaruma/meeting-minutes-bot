@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir uv==0.11.3 \
     && python -c 'import tiktoken; tiktoken.get_encoding("o200k_base")' \
     && chmod -R a+rX /opt/tokenizer-cache \
     && rm /tmp/requirements.txt \
-    && mkdir /data && chown 10001:10001 /data
+    && mkdir -p /data && chown -R 10001:10001 /data
 USER 10001:10001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 CMD ["minutes-health"]
 CMD ["minutes-bot"]
