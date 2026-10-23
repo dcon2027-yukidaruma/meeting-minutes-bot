@@ -22,7 +22,10 @@ Whisperを含む本番構成のDockerイメージもCIでビルド・importす�
 
 ローカルPCのDockerデーモンは利用できないため、コンテナビルドはGitHub上で確認。
 初回実装コミット `d940ef1a1ca6403fdbae8b630df20725aaf27073` の [CI実行](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39900510374) は全ステップ成功。
+Whisperを含む構成はコミット `61ddc3423060d38ec69e9bb11f635839a1b2a785` の [CI実行](https://github.com/dcon2027-yukidaruma/meeting-minutes-bot/actions/runs/39901106291) でビルド・importまで成功。
 リポジトリはprivate、mainを既定ブランチ、`DEPLOY_ENABLED=false` を確認済み。
+
+SSHで本番サーバーへの接続を確認。Dockerが未導入のため、管理者認証を要する初期設定スクリプトを用意。アプリコードと公式GitHub runnerパッケージ（SHA256照合済み）をユーザー専用のステージング領域へ転送した。
 
 ## サーバーと認証情報の接続後に残る確認
 

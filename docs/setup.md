@@ -1,6 +1,8 @@
 # セットアップ
 
-本番サーバー情報は受領待ち。ここではLinuxサーバー、Docker Engine、Compose v2、Python 3、git、GitHub Actions self-hosted runnerを想定する。GPUは必須ではない。CPU Whisperは長い会議に時間がかかり得るので実機計測する。
+SSH接続先 `nishikawa-sv-vm-dcon` に接続確認済み。Ubuntu 26.04.1 LTS、4コア、メモリ16GB、ルートディスク空き約50GB。初回確認時はDocker未導入で、sudoに対話認証が必要。GPUは必須ではない。CPU Whisperの実際の速度はモデル接続後に計測する。
+
+初期管理者設定は `scripts/bootstrap-server.sh` にまとめた。Ubuntu公式パッケージからDocker/Composeを導入し、runnerユーザーのDocker操作権限、ログアウト後のユーザーサービス継続、Bot専用ディレクトリを設定する。実行には管理者のsudo認証が必要。
 
 ## あとで必要な情報
 
