@@ -109,7 +109,10 @@ async def test_meet_paginates_every_transcript_and_keeps_speakers(settings, stor
     await google.close()
 
 
-async def test_recording_fallback_without_transcript_entitlement(settings, store, meeting):
+@pytest.mark.parametrize("transcript_status", [200, 403])
+async def test_recording_fallback_without_transcript_entitlement(
+    settings, store, meeting, transcript_status
+):
     meeting.conference_name = "conferenceRecords/c1"
 
     def handle(request):
@@ -117,7 +120,7 @@ async def test_recording_fallback_without_transcript_entitlement(settings, store
         if path.endswith("/c1"):
             return httpx.Response(200, json={"name": "conferenceRecords/c1", "endTime": "ended"})
         if path.endswith("/transcripts"):
-            return httpx.Response(200, json={})
+            return httpx.Response(transcript_status, json={})
         if path.endswith("/recordings"):
             return httpx.Response(
                 200,

@@ -331,7 +331,15 @@ class Google:
         if not conference.get("endTime"):
             raise AwaitingSource("Meet終了待ち")
         name = conference["name"]
-        transcripts = await self.pages(f"{MEET}/{name}/transcripts", "transcripts", pageSize=100)
+        try:
+            transcripts = await self.pages(
+                f"{MEET}/{name}/transcripts", "transcripts", pageSize=100
+            )
+        except GoogleError as exc:
+            # Transcription entitlement must not block the independent recording fallback.
+            if exc.status != 403:
+                raise
+            transcripts = []
         recordings = await self.pages(f"{MEET}/{name}/recordings", "recordings", pageSize=100)
         if not transcripts:
             ready_recordings = [r for r in recordings if r.get("state") == "FILE_GENERATED"]
@@ -394,9 +402,14 @@ class Google:
             conference = await self.conference(meeting)
         except AwaitingSource:
             return False
-        transcripts = await self.pages(
-            f"{MEET}/{conference['name']}/transcripts", "transcripts", pageSize=100
-        )
+        try:
+            transcripts = await self.pages(
+                f"{MEET}/{conference['name']}/transcripts", "transcripts", pageSize=100
+            )
+        except GoogleError as exc:
+            if exc.status != 403:
+                raise
+            transcripts = []
         recordings = await self.pages(
             f"{MEET}/{conference['name']}/recordings", "recordings", pageSize=100
         )
