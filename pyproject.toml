@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 whisper = [
-    "av>=18,<19",
+    "av>=18,<20",
     "faster-whisper>=1.2,<2",
 ]
 
